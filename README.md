@@ -3,6 +3,12 @@
 Stupid simple encryption of directories using
 [age](https://github.com/FiloSottile/age) with SSH keys.
 
+## Install
+
+```sh
+go install github.com/jenkinsjamesb/papyrus@latest
+```
+
 ## Usage
 
 For a directory to seal, it must contain a **Papyrusfile** formatted like an
