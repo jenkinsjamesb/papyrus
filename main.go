@@ -20,6 +20,8 @@ import (
 	"filippo.io/age/agessh"
 )
 
+const version = "v0.2.0"
+
 var (
 	wd, _            = os.Getwd()
 	tarPath   string = filepath.Join(wd, "papyrus.age")
@@ -29,12 +31,15 @@ var (
 
 func usage(sets ...*flag.FlagSet) func() {
 	return func() {
-		fmt.Printf("Usage: %s <seal|unseal> [options] <input>\n", os.Args[0])
+		fmt.Printf("Usage: %s <seal|unseal|version> [options] <input>\n", os.Args[0])
 		flag.PrintDefaults()
 
 		for _, f := range sets {
+			fmt.Println()
 			f.Usage()
 		}
+
+		fmt.Println("\nUsage of version: print version and exit")
 	}
 }
 
@@ -368,6 +373,8 @@ func main() {
 		"Enter a shell in the unsealed directory.",
 	)
 
+	flag.NewFlagSet("version", flag.ExitOnError)
+
 	flag.Usage = usage(sealCmd, unsealCmd)
 
 	// Default to unseal default file in a shell if no arguments.
@@ -452,7 +459,9 @@ func main() {
 			fmt.Println(err)
 			os.Exit(1)
 		}
-
+	case "version":
+		fmt.Println(version)
+		os.Exit(0)
 	default:
 		flag.Usage()
 		os.Exit(1)
