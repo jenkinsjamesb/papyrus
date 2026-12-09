@@ -255,7 +255,8 @@ func spawnShell(dir string) error {
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 
-	return cmd.Run()
+	cmd.Run()
+	return nil
 }
 
 func runSeal(file *os.File, dir string, keep bool) {
@@ -296,6 +297,7 @@ func runUnseal(dir string, file *os.File, id string, shell bool) {
 	}
 
 	if !shell {
+		fmt.Println(dir)
 		os.Exit(0)
 	}
 
